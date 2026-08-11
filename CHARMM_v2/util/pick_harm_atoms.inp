@@ -1,0 +1,61 @@
+* pick one ligand atom per block for setting harmonic restraint
+* purpose: not to let the ligand diffuse freely in water box
+*
+
+set block = 2
+label cons_atom
+
+coor stat mass select site1_sub@{block} end
+set lcomx = ?xave
+set lcomy = ?yave
+set lcomz = ?zave
+
+! first random atom on the ligand
+! close to the ligand center of mass
+
+define lpicks sele site1_sub@{block} .and. .not. (hydrogen .or. chem LPH) show end
+coor maxdist sele lpicks end sele lpicks end
+calc maxd = ?maxd
+define excluded sele none end
+
+! to ensure uniform random picking
+scalar sca1 = zero
+scalar sca1 = wmain
+scalar wmain set 0.0 sele all end
+scalar wmain set 1.0 sele lpicks end
+
+set imax = ?nsel
+set i = 1
+set rcut = 1
+label lpick1
+   set pickresult = ok
+   define lpick1 sele none end
+   define lpick1 sele ( prop wmain .eq. 1.0 ) .and. ( point @lcomx @lcomy @lcomz cut @rcut ) end
+   if ?nsel .eq. 0 then
+      incr rcut by 1
+      if rcut .gt. @maxd stop
+      goto lpick1
+   endif
+
+   scalar wmain set 0.0 sele bynu ?selatom end
+
+   set lstr1 = type ?seltype
+   set lan1  = ?seltype
+   define lres1 sele  site1_sub@{block} .and. ( @lstr1 .or. .bonded. @lstr1 ) .and. .not. hydr end
+   coor stat mass sele lres1 end
+   if ?nsel .lt. 3 then
+      set pickresult = notok
+   endif
+
+incr i by 1
+if @i gt @imax stop
+if @pickresult eq notok goto lpick1
+scalar wmain = sca1
+
+! use the current position as reference for the harmonic restraint 
+cons harm absolute force 100.0 sele site1_sub@{block} .and. @lstr1 show end comp 
+
+incr block by 1
+if block .le. @nblocks goto cons_atom 
+
+return
