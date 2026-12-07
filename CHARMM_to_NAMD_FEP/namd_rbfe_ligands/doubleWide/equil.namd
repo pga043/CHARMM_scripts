@@ -3,7 +3,7 @@
 
 #Global parameters
 set box              100.909540
-set hmr              true 
+set hmr              false
 
 set saving           50000
 set alchEquilSteps   50000

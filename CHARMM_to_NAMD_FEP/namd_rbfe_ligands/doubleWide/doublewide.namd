@@ -6,13 +6,15 @@ set box              100.909540
 set hmr		     true 
 
 if { $hmr == "true" } {
-set saving           1000
+set saving           12500   ;         # save 100 frames per window
+set lam              1000
 set equilSteps       250000  ;         # 1 ns as equilibration
 set numSteps         1250000 ;         # 5 ns per window
 set dw               0.04    ;         # 25 windows
 timestep             4.0
 } else {
-set saving           2500
+set saving           25000   ;         # save 100 frames per window 
+set lam              2500
 set equilSteps       500000  ;         # 1 ns as equilibration
 set numSteps         2500000 ;         # 5 ns per window
 set dw               0.04    ;         # 25 windows
@@ -166,7 +168,7 @@ alchOutFile             dw-hmr-off.fepout
 } else {
 alchOutFile             dw-off.fepout
 }
-alchOutFreq             $saving
+alchOutFreq             $lam
 
 alchVdwLambdaEnd        1.0
 alchElecLambdaStart     0.5
