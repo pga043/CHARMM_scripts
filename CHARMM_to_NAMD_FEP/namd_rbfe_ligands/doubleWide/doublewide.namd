@@ -1,8 +1,9 @@
 # JOB DESCRIPTION 
-#  Equilibration 
+# https://github.com/jhenin/SAFEP_tutorial/blob/main/stepB_alchemy_site/inputs/run.namd 
 
 #Global parameters
-set box              100.909540
+#set box              100.909540
+set continuing	     1       ;         # yes, will read eq/equil.xsc file
 set hmr		     true 
 
 if { $hmr == "true" } {
@@ -64,10 +65,13 @@ binvelocities           equil.vel
 extendedsystem          equil.xsc
 
 # Periodic Boundary Conditions
+# NOTE: Do not set the periodic cell basis if you have also 
+# specified an .xsc restart file!
+if {!$continuing} { 
 cellBasisVector1    $box    0.0   0.0
 cellBasisVector2     0.0  $box   0.0
 cellBasisVector3     0.0    0    $box
-
+}
 
 # These are specified by CHARMM
 exclude                 scaled1-4           # non-bonded exclusion policy to use "none,1-2,1-3,1-4,or scaled1-4"
@@ -157,7 +161,7 @@ ComMotion            no
 
 # FEP PARAMETERS
 
-source                  $fep/tools/fep_lddm.tcl
+source                  $fep/tools/fep.tcl
 
 alch                    on
 alchType                FEP
@@ -172,10 +176,10 @@ alchOutFreq             $lam
 
 alchVdwLambdaEnd        1.0
 alchElecLambdaStart     0.5
-alchVdWShiftCoeff       4.0
+alchVdWShiftCoeff       4.0;                # alchVdwShiftCoeff: The softcore potential coefficient. Typically between 5 and 10.   
 alchDecouple            off
 
 alchEquilSteps          $equilSteps
 
-runFEP 0.0 1.0 $dw $numSteps true
+runFEP 0.0 1.0 $dw $numSteps true ;         # Invokes the runFEP script. See tools/fep.tcl for more details.
 
