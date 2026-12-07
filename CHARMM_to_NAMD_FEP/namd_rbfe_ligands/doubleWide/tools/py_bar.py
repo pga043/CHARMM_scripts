@@ -4,6 +4,8 @@
 # Change: __main__ now also prints the lambda direction read from the first/last window.
 # Edited by Claude (Sonnet 5.5), 2026-12-02 | Claude license: UiB
 # Change: __main__ accepts an optional backward .fepout (3rd argument) for bidirectional runs.
+# Edited by Claude (Sonnet 5.5), 2026-12-07 | Claude license: UiB
+# Change: added fixed random seed (4th argument, default 42) so bootstrap errors are reproducible.
 ## https://github.com/fhh2626/BFEE3/blob/main/BFEE2/third_party/py_bar.py
 
 import sys, math
@@ -420,11 +422,13 @@ class FEPAnalyzer:
 
 
 if __name__ == '__main__':
-    # usage: python py_bar.py fep_doubleWide.fepout [temperature_K] [backward.fepout]
+    # usage: python py_bar.py fep_doubleWide.fepout [temperature_K] [backward.fepout] [seed]
     fepout = sys.argv[1] if len(sys.argv) > 1 else 'fep_doubleWide.fepout'
     temperature = float(sys.argv[2]) if len(sys.argv) > 2 else 300.0
 
     backward = sys.argv[3] if len(sys.argv) > 3 else ''
+    seed = int(sys.argv[4]) if len(sys.argv) > 4 else 42
+    np.random.seed(seed)  # bootstrap error uses np.random; fixed seed -> reproducible
 
     windows, deltaU = NAMDParser(fepout, backward).get_data()
     analyzer = FEPAnalyzer(windows, deltaU, temperature)
