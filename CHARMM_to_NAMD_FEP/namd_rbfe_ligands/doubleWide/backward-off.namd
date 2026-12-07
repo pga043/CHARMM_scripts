@@ -182,5 +182,5 @@ alchDecouple            off
 
 alchEquilSteps          $equilSteps
 
-runFEP 0.0 1.0 $dw $numSteps
+runFEP 1.0 0.0 -$dw $numSteps
 
