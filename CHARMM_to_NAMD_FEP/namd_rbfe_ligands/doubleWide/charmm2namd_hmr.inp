@@ -1,0 +1,78 @@
+* RBFE using NAMD - writing files
+* NAMD: FEPcol : B
+* -1 = atom will vanish during the FEP calculation
+* +1 = atom will grow
+* generating hmr psf
+* not slow but considerably slower than pyCHARMM function
+*
+
+set sysname = "fabf
+trim sysname from 2
+
+!system "cp -r ../prep ."
+
+bomblev -1
+stream "prep/@{SYSNAME}.inp"
+
+!!===================================================================
+!! --------------- repartitoning the mass for HMR -------------------
+!!===================================================================
+define hs sele type H* .and. .not. resname tip3 show end
+set n ?nsel
+set i 0
+label loop1
+
+!! get the original mass of H atom
+scalar mass stat sele hs .subset. @i end
+!calc mass = 1.0080 + (2 * 1.0080 )
+set omass ?save
+!! calculate the new mass for each non-water H atom
+!!Augment each non-water hydrogen mass by 2x original hydrogen mass
+calc mass = @omass + (2 * @omass)
+scalar mass set @mass sele hs .subset. @i show end
+
+incr i by 1
+if @i .le. @n goto loop1
+
+!!===================================================================
+! These segments are used for water and ions in bulk solvent
+define bulks sele segid bwat .or. resname pot .or. resname cla .or. resname sod .or. -
+  segid cal .or. segid mg .or. segid ces .or. resname tip3 end
+
+define interesting sele .not. (bulks .or. type H*) show end
+
+set factor = 2.016
+SET N ?NSEL
+SET I 0
+LABEL LOOP2
+
+define test sele TYPE H* .AND .BONDED. (interesting .subset. @i) show end
+set nsel ?nsel
+
+if @nsel .gt. 0 then
+scalar mass stat sele interesting .subset. @i end
+set omass ?save
+
+calc nmass = @omass - (@nsel * @factor)
+scalar mass set @nmass sele interesting .subset. @i end
+endif
+
+INCREMENT I BY 1
+IF @I .le. @N GOTO LOOP2
+!!===================================================================
+!!===================================================================
+
+scalar wmain set 0.0 sele all end !resname tip3 .or. resname pot .or. resname cla end
+scalar wmain set -1.0 sele resname LIG .and. site1_sub1 show end
+scalar wmain set 1.0 sele resname LIG .and. site1_sub2 show end
+
+set out = water 
+
+write psf card name @{out}.hmr.psf
+write coor card name @{out}.crd
+write coor pdb name @{out}.pdb
+
+!system "rm -rf prep"
+system "/Home/siv32/pga043/Software/alchemify/alchemify water.hmr.psf water.fep.hmr.psf water.pdb"
+
+stop

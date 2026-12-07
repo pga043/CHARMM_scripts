@@ -1,0 +1,28 @@
+* RBFE using NAMD - writing files
+* NAMD: FEPcol : B
+* -1 = atom will vanish during the FEP calculation
+* +1 = atom will grow
+*
+
+system "cp -r ../prep ."
+
+set sysname = "fabf
+trim sysname from 2
+
+bomblev -1
+stream "prep/@{SYSNAME}.inp"
+
+scalar wmain set 0.0 sele all end !resname tip3 .or. resname pot .or. resname cla end
+scalar wmain set -1.0 sele resname LIG .and. site1_sub1 show end
+scalar wmain set 1.0 sele resname LIG .and. site1_sub2 show end
+
+set out = water
+
+write psf card name @{out}.psf
+write coor card name @{out}.crd
+write coor pdb name @{out}.pdb
+
+system "rm -rf prep"
+system "/Home/siv32/pga043/Software/alchemify/alchemify water.psf water.fep.psf water.pdb"
+
+stop
