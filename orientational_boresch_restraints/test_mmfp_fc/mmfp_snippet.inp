@@ -1,0 +1,87 @@
+!! Boresch Restraints
+!!
+
+stream @builddir/boresch_@lig.str
+set resid1 = 1
+
+MMFP
+
+GEO sphere RCM distance -
+     harmonic symmetric force -@distancek droff @distancel1p1 block @j -
+     select atom @ligsegid @resid1 @l1name end -
+     select atom @protsegid @p1resnum @p1name end
+
+GEO sphere RCM angle -
+     harmonic symmetric force -@theta1k tref @theta1 dtoff 0.0 block @j -
+     select atom @ligsegid @resid1 @l1name end -
+     select atom @protsegid @p1resnum @p1name end -
+     select atom @protsegid @p2resnum @p2name end
+
+GEO sphere RCM angle -
+     harmonic symmetric force -@theta2k tref @theta2 dtoff 0.0 block @j -
+     select atom @ligsegid @resid1 @l2name end -
+     select atom @ligsegid @resid1 @l1name end -
+     select atom @protsegid @p1resnum @p1name end
+
+GEO sphere RCM dihedral -
+     harmonic symmetric force -@phi1k tref @phi1 dtoff 0.0 block @j -
+     select atom @ligsegid @resid1 @l1name end -
+     select atom @protsegid @p1resnum @p1name end -
+     select atom @protsegid @p2resnum @p2name end -
+     select atom @protsegid @p3resnum @p3name end
+
+GEO sphere RCM dihedral -
+     harmonic symmetric force -@phi2k tref @phi2 dtoff 0.0 block @j -
+     select atom @ligsegid @resid1 @l2name end -
+     select atom @ligsegid @resid1 @l1name end -
+     select atom @protsegid @p1resnum @p1name end -
+     select atom @protsegid @p2resnum @p2name end
+
+GEO sphere RCM dihedral -
+     harmonic symmetric force -@phi3k tref @phi3 dtoff 0.0 block @j -
+     select atom @ligsegid @resid1 @l3name end -
+     select atom @ligsegid @resid1 @l2name end -
+     select atom @ligsegid @resid1 @l1name end -
+     select atom @protsegid @p1resnum @p1name end
+
+GEO sphere RCM distance -
+     harmonic symmetric force @distancek droff @distancel1p1 -
+     select atom @ligsegid @resid1 @l1name end -
+     select atom @protsegid @p1resnum @p1name end
+
+GEO sphere RCM angle -
+     harmonic symmetric force @theta1k tref @theta1 dtoff 0.0 -
+     select atom @ligsegid @resid1 @l1name end -
+     select atom @protsegid @p1resnum @p1name end -
+     select atom @protsegid @p2resnum @p2name end
+
+GEO sphere RCM angle -
+     harmonic symmetric force @theta2k tref @theta2 dtoff 0.0 -
+     select atom @ligsegid @resid1 @l2name end -
+     select atom @ligsegid @resid1 @l1name end -
+     select atom @protsegid @p1resnum @p1name end
+
+GEO sphere RCM dihedral -
+     harmonic symmetric force @phi1k tref @phi1 dtoff 0.0 -
+     select atom @ligsegid @resid1 @l1name end -
+     select atom @protsegid @p1resnum @p1name end -
+     select atom @protsegid @p2resnum @p2name end -
+     select atom @protsegid @p3resnum @p3name end
+
+GEO sphere RCM dihedral -
+     harmonic symmetric force @phi2k tref @phi2 dtoff 0.0 -
+     select atom @ligsegid @resid1 @l2name end -
+     select atom @ligsegid @resid1 @l1name end -
+     select atom @protsegid @p1resnum @p1name end -
+     select atom @protsegid @p2resnum @p2name end
+
+GEO sphere RCM dihedral -
+     harmonic symmetric force @phi3k tref @phi3 dtoff 0.0 -
+     select atom @ligsegid @resid1 @l3name end -
+     select atom @ligsegid @resid1 @l2name end -
+     select atom @ligsegid @resid1 @l1name end -
+     select atom @protsegid @p1resnum @p1name end
+
+END
+
+return

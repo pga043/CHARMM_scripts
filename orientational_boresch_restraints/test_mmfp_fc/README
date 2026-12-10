@@ -1,0 +1,4 @@
+#!/bin/bash
+
+/Data/cbu/cbureuterfs/pga043/charmm/dev-release/build_charmm/charmm -i bayer.inp 
+
