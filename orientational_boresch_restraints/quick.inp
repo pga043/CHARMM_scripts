@@ -1,0 +1,56 @@
+* test restraint values
+*
+
+! Read topology and parameter files
+stream toppar.str
+
+!! Read PSF and Coordinates
+read psf card name @dir/@prot-@lig-neutralized.psf
+read coor card name @dir/@prot-@lig-equil-oriented.crd
+
+stream boresch_@lig_new.str
+set resid1 = 1
+
+quick -
+     select atom @ligsegid @resid1 @l1name end -
+     select atom @protsegid @p1resnum @p1name end
+set d ?dist
+
+quick -
+     select atom @ligsegid @resid1 @l1name end -
+     select atom @protsegid @p1resnum @p1name end -
+     select atom @protsegid @p2resnum @p2name end
+set ang1 ?thet
+
+quick -
+     select atom @ligsegid @resid1 @l2name end -
+     select atom @ligsegid @resid1 @l1name end -
+     select atom @protsegid @p1resnum @p1name end
+set ang2 ?thet
+
+quick -
+     select atom @ligsegid @resid1 @l1name end -
+     select atom @protsegid @p1resnum @p1name end -
+     select atom @protsegid @p2resnum @p2name end -
+     select atom @protsegid @p3resnum @p3name end
+set p1 ?phi
+
+quick -
+     select atom @ligsegid @resid1 @l2name end -
+     select atom @ligsegid @resid1 @l1name end -
+     select atom @protsegid @p1resnum @p1name end -
+     select atom @protsegid @p2resnum @p2name end
+set p2 ?phi
+
+quick -
+     select atom @ligsegid @resid1 @l3name end -
+     select atom @ligsegid @resid1 @l2name end -
+     select atom @ligsegid @resid1 @l1name end -
+     select atom @protsegid @p1resnum @p1name end
+set p3 ?phi
+
+echo @d @ang1 @ang2 @p1 @p2 @p3
+echo @DISTANCEL1P1 @THETA1 @THETA2 @PHI1 @PHI2 @PHI3
+
+stop
+

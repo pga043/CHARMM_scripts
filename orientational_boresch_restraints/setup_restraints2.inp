@@ -1,12 +1,29 @@
 * picking restraint atoms - Boresch restraints
-*
+* distance: L1 - P1
+* theta1: P2 - P1 - L1
+* theta2: L2 - L1 - P1
+* phi1: P3 - P2 - P1 - L1
+* phi2: P2 - P1 - L1 - L2
+* phi3: P1 - L1 - L2 - L3
+* some checks: 10.1021/acs.jctc.3c00282 and 10.1021/acs.jctc.5c00861
+* L2 - L1 - P1 not close to 0 degrees or 180 degrees
+* -150 degrees (210 degrees) < phi3 < 150 degrees
+* BLaDE MMFP uses a prefactor of 0.5 for harmonic restraints
+* 
+
+!!https://github.com/MobleyLab/SeparatedTopologies/blob/main/boresch_restraints.py
+!!line 785: # Typically we restrain everything with 20 kcal/mol
+!!line 803: #Restrain distance, angle and dihedral with a force constant of -
+!!20 kcal/mol*A2 / kcal/mol*rad2
+!!accessed: 23 November 2026
 
 ! Read topology and parameter files
 stream toppar.str
 
 !! Read PSF and Coordinates
-read psf card name ../@run/tyk2-@lig-neutralized.psf
-read coor card name ../@run/tyk2-@lig-finalmini.crd
+read psf card name @dir/@prot-@lig-neutralized.psf
+read coor card name @dir/@prot-@lig-mini.crd
+coor copy comp
 
 define RECEPTOR select segid PROT end
 define LIGAND   select segid @seg end
@@ -42,12 +59,12 @@ write title unit 10
 * SET PHI1 = @phi
 * SET PHI2 = @beta
 * SET PHI3 = @gamma
-* SET DISTANCEK = 10.0
-* SET THETA1K = 200
-* SET THETA2K = 200
-* SET PHI1K = 200
-* SET PHI2K = 200
-* SET PHI3K = 200
+* SET DISTANCEK = 40.0
+* SET THETA1K = 40
+* SET THETA2K = 40
+* SET PHI1K = 40
+* SET PHI2K = 40
+* SET PHI3K = 40
 * return
 *
 close unit 10 
