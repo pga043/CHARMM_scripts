@@ -4,6 +4,13 @@ import sys
 #https://github.com/MobleyLab/SeparatedTopologies/blob/main/boresch_restraints.py
 # for dG2, see this:
 #   https://pubs.acs.org/doi/suppl/10.1021/acs.jcim.4c00442/suppl_file/ci4c00442_si_001.pdf
+'''
+update: 11 November 2026
+In my test both CHARMM-MMFP and CHARMM/BLaDE-MMFP use a pre-factor of 0.5.
+I don't know why Stefan wrote in his paper, SI page 3-4:
+"Eq. 5 is more in line with the internal workings of CHARMM,4 which uses U (x) = K(x−x0)2
+for harmonic potentials, i.e., the factor 1/2 is absent"
+'''
 
 R = 8.31445985 # Gas constant in kcal/mol/K
 T = 298.15     # K
@@ -87,7 +94,7 @@ print(f"k_phic = {k_phic}")
 
 dG_off_analytical = analytical_Boresch_correction(r, thetaA, thetaB, k_r, k_theta, k_thetab, k_phia, k_phib, k_phic, T=298.15)
 
-print(f'dG_off_analytical (turning off the restraints) : {round(dG_off_analytical[0], 3)} kcal/mol')
-print(f'dG_off_analytical (turning off the restraints) CHARMM format restraint: {round(dG_off_analytical[1], 3)} kcal/mol')
+print(f'dG_off_analytical (turning off the restraints) BLaDE format restaint (prefactor of 0.5 for harmonic potentials): {round(dG_off_analytical[0], 1)} kcal/mol')
+#print(f'dG_off_analytical (turning off the restraints) CHARMM format restraint (if no prefactor of 0.5; test if this condition is met beforehand): {round(dG_off_analytical[1], 3)} kcal/mol')
 
 
